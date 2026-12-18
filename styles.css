@@ -1,0 +1,128 @@
+/* Folder Activity Heat – subtle activity tinting for Obsidian's file explorer and Notebook Navigator */
+
+/* Native Obsidian file explorer */
+body.folder-activity-heat-enabled .nav-folder-title {
+  position: relative;
+}
+
+body.folder-activity-heat-enabled .nav-folder-title::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  border-radius: var(--radius-s, 4px);
+  background-color: color-mix(
+    in srgb,
+    var(--fah-base-color, var(--color-accent)) var(--fah-alpha, 0%),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color 240ms ease;
+}
+
+body.theme-light.folder-activity-heat-enabled .nav-folder-title::before {
+  background-color: color-mix(
+    in srgb,
+    var(--fah-base-color, var(--color-accent)) calc(var(--fah-alpha, 0%) * 1.35),
+    transparent
+  );
+}
+
+body.folder-activity-heat-enabled .nav-folder-title > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Notebook Navigator */
+body.folder-activity-heat-enabled .nn-navitem.nn-folder:not(.nn-has-custom-background) {
+  position: relative;
+}
+
+body.folder-activity-heat-enabled .nn-navitem.nn-folder:not(.nn-has-custom-background)::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  border-radius: min(14px, var(--nn-theme-navitem-border-radius, 6px));
+  background-color: color-mix(
+    in srgb,
+    var(--fah-base-color, var(--color-accent)) var(--fah-alpha, 0%),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color 240ms ease;
+}
+
+body.theme-light.folder-activity-heat-enabled .nn-navitem.nn-folder:not(.nn-has-custom-background)::before {
+  background-color: color-mix(
+    in srgb,
+    var(--fah-base-color, var(--color-accent)) calc(var(--fah-alpha, 0%) * 1.35),
+    transparent
+  );
+}
+
+body.folder-activity-heat-enabled .nn-navitem.nn-folder:not(.nn-has-custom-background) > .nn-navitem-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Settings preview table */
+.fah-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.85em;
+}
+
+.fah-preview-table th,
+.fah-preview-table td {
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fah-preview-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.fah-preview-swatch {
+  display: inline-block;
+  width: 44px;
+  height: 16px;
+  border-radius: 4px;
+  vertical-align: middle;
+  border: 1px solid var(--background-modifier-border);
+  background-color: color-mix(
+    in srgb,
+    var(--fah-base-color, var(--color-accent)) var(--fah-swatch-alpha, 0%),
+    transparent
+  );
+}
+
+body.theme-light .fah-preview-swatch {
+  background-color: color-mix(
+    in srgb,
+    var(--fah-base-color, var(--color-accent)) calc(var(--fah-swatch-alpha, 0%) * 1.35),
+    transparent
+  );
+}
+
+.fah-preview-meta {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  margin: 4px 0 8px;
+}
+
+.fah-textarea {
+  width: 100%;
+  min-height: 76px;
+  font-family: var(--font-monospace);
+  font-size: 0.85em;
+}
