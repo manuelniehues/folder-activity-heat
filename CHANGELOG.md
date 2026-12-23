@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed a startup bug where `vault.on("create")` was registered before `workspace.onLayoutReady()`, causing Obsidian to record every existing Markdown file as a new write event on startup and skewing folder scores.
+- Moved per-device live activity events and local update metadata out of `data.json` into Obsidian's vault-scoped `localStorage` so they are never synced.
+- Reduced `data.json` writes to actual settings changes or visible score updates (at most once every 6 hours during automatic recomputes) to keep Obsidian Sync version history minimal.
+- Added a write-burst guard (>25 files within 5 seconds) and a daily cap (150 files/day) for live events, plus automatic one-time cleanup when migrating from 1.0.0.
+
 ## 1.0.0
 
 - Initial release.

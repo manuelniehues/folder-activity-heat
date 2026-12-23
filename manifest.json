@@ -1,7 +1,7 @@
 {
   "id": "folder-activity-heat",
   "name": "Folder Activity Heat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.8.7",
   "description": "Subtly tint active folders with your accent color in the file explorer and Notebook Navigator based on recent editing and reading activity.",
   "author": "Manuel Niehues",
