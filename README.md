@@ -54,7 +54,7 @@ Manual installation: download `main.js`, `manifest.json` and `styles.css` from t
 
 Folder Activity Heat makes **no network requests**, collects no analytics, and sends nothing outside your computer.
 
-- All activity data is computed locally and stored in your vault's `.obsidian/plugins/folder-activity-heat/data.json`.
+- Settings and a compact folder-score cache are stored in `.obsidian/plugins/folder-activity-heat/data.json` (updated only when settings or visible scores change, to keep Obsidian Sync history minimal). Per-device live activity events are stored locally in Obsidian's vault-scoped `localStorage` and are never synced.
 - When **Use local Git history** is enabled and a `.git` folder exists in your vault, the plugin runs read-only `git log` commands against your vault directory. It never writes to or modifies your Git repository.
 
 ## License

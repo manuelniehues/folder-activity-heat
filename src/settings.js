@@ -19,7 +19,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
     });
 
     const refreshLive = async () => {
-      await this.plugin.recompute();
+      await this.plugin.recompute(true);
       this.renderPreview();
     };
 
@@ -33,7 +33,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
           this.plugin.settings.enabled = val;
           this.plugin.syncVisuals();
           await this.plugin.savePluginData();
-        })
+        }),
       );
 
     new Setting(containerEl)
@@ -49,7 +49,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.syncVisuals();
             await this.plugin.savePluginData();
             this.display();
-          })
+          }),
       );
 
     if (this.plugin.settings.colorMode === "custom") {
@@ -61,7 +61,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.settings.customColor = val;
             this.plugin.syncVisuals();
             await this.plugin.savePluginData();
-          })
+          }),
         );
     }
 
@@ -77,7 +77,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.settings.maxOpacity = val;
             maxOpSetting.setDesc(t("settings.maxOpacityDesc", { val }));
             await refreshLive();
-          })
+          }),
       );
 
     const topFactorSetting = new Setting(containerEl)
@@ -92,7 +92,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.settings.topLevelFactor = val;
             topFactorSetting.setDesc(t("settings.topLevelFactorDesc", { val }));
             await refreshLive();
-          })
+          }),
       );
 
     const minVisSetting = new Setting(containerEl)
@@ -108,7 +108,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.settings.minVisibleOpacity = rounded;
             minVisSetting.setDesc(t("settings.minVisibleOpacityDesc", { val: rounded }));
             await refreshLive();
-          })
+          }),
       );
 
     new Setting(containerEl).setName(t("settings.scoringHeading")).setHeading();
@@ -125,7 +125,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.settings.windowDays = val;
             windowSetting.setDesc(t("settings.windowDaysDesc", { val }));
             await refreshLive();
-          })
+          }),
       );
 
     const halfLifeSetting = new Setting(containerEl)
@@ -140,7 +140,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
             this.plugin.settings.halfLifeDays = val;
             halfLifeSetting.setDesc(t("settings.halfLifeDaysDesc", { val }));
             await refreshLive();
-          })
+          }),
       );
 
     new Setting(containerEl)
@@ -150,7 +150,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
         toggle.setValue(this.plugin.settings.useGitHistory).onChange(async (val) => {
           this.plugin.settings.useGitHistory = val;
           await refreshLive();
-        })
+        }),
       );
 
     new Setting(containerEl)
@@ -160,7 +160,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
         toggle.setValue(this.plugin.settings.trackOpens).onChange(async (val) => {
           this.plugin.settings.trackOpens = val;
           await refreshLive();
-        })
+        }),
       );
 
     new Setting(containerEl).setName(t("settings.exclusionsHeading")).setHeading();
@@ -172,12 +172,12 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
         ta.inputEl.addClass("fah-textarea");
         ta.setPlaceholder(t("settings.excludedFoldersPlaceholder"))
           .setValue((this.plugin.settings.excludedFolders || []).join("\n"))
-          .onChange(async (val) => {
+          .onChange((val) => {
             this.plugin.settings.excludedFolders = val
               .split(/\r?\n/)
               .map((s) => s.trim())
               .filter(Boolean);
-            await this.plugin.savePluginData();
+            this.plugin.scheduleSettingsSave();
           });
       });
 
@@ -188,12 +188,12 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
         ta.inputEl.addClass("fah-textarea");
         ta.setPlaceholder(t("settings.excludedFilePatternsPlaceholder"))
           .setValue((this.plugin.settings.excludedFilePatterns || []).join("\n"))
-          .onChange(async (val) => {
+          .onChange((val) => {
             this.plugin.settings.excludedFilePatterns = val
               .split(/\r?\n/)
               .map((s) => s.trim())
               .filter(Boolean);
-            await this.plugin.savePluginData();
+            this.plugin.scheduleSettingsSave();
           });
       });
 
@@ -207,7 +207,7 @@ export class FolderActivityHeatSettingTab extends PluginSettingTab {
           .onClick(async () => {
             await refreshLive();
             new Notice(t("notice.recomputed"));
-          })
+          }),
       );
 
     this.previewEl = containerEl.createDiv();
